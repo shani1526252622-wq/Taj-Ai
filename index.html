@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAJ AI — Zeeshan Haider</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:#080808;
+  color:white;
+  display:flex;
+  justify-content:center;
+}
+
+.app{
+  width:100%;
+  max-width:900px;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:linear-gradient(145deg,#090909,#151515);
+}
+
+header{
+  padding:20px;
+  border-bottom:1px solid #292929;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:26px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+.logo span{
+  color:#d6b35a;
+}
+
+.newchat{
+  background:#d6b35a;
+  color:#111;
+  border:0;
+  padding:10px 15px;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.hero{
+  text-align:center;
+  padding:55px 20px 25px;
+}
+
+.hero h1{
+  font-size:42px;
+  margin-bottom:12px;
+}
+
+.hero h1 span{
+  color:#d6b35a;
+}
+
+.hero p{
+  color:#aaa;
+  font-size:16px;
+}
+
+.chat{
+  flex:1;
+  padding:20px;
+  overflow-y:auto;
+}
+
+.message{
+  max-width:78%;
+  padding:14px 16px;
+  margin:12px 0;
+  border-radius:15px;
+  line-height:1.5;
+  white-space:pre-wrap;
+}
+
+.user{
+  margin-left:auto;
+  background:#d6b35a;
+  color:#111;
+}
+
+.ai{
+  background:#202020;
+  border:1px solid #303030;
+}
+
+.typing{
+  color:#aaa;
+  font-style:italic;
+}
+
+.input-area{
+  padding:15px;
+  border-top:1px solid #292929;
+  display:flex;
+  gap:10px;
+  background:#0d0d0d;
+}
+
+textarea{
+  flex:1;
+  resize:none;
+  min-height:52px;
+  max-height:130px;
+  padding:15px;
+  border-radius:14px;
+  border:1px solid #333;
+  outline:none;
+  background:#181818;
+  color:white;
+  font-size:15px;
+}
+
+.send{
+  width:58px;
+  border:0;
+  border-radius:14px;
+  background:#d6b35a;
+  color:#111;
+  font-size:22px;
+  cursor:pointer;
+}
+
+footer{
+  text-align:center;
+  padding:12px;
+  color:#777;
+  font-size:12px;
+}
+
+@media(max-width:600px){
+  .hero h1{
+    font-size:34px;
+  }
+
+  .message{
+    max-width:90%;
+  }
+
+  header{
+    padding:15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+  <div class="logo">TAJ <span>AI</span></div>
+  <button class="newchat" onclick="newChat()">+ New Chat</button>
+</header>
+
+<section class="hero">
+  <h1>Welcome to <span>TAJ AI</span></h1>
+  <p>Your intelligent digital assistant</p>
+</section>
+
+<div class="chat" id="chat">
+
+  <div class="message ai">
+    👋 Assalam-o-Alaikum! Main TAJ AI hoon.
+
+Aap mujh se koi bhi general question pooch sakte hain.
+  </div>
+
+</div>
+
+<div class="input-area">
+  <textarea
+    id="input"
+    placeholder="Ask TAJ AI anything..."
+    onkeydown="handleKey(event)"
+  ></textarea>
+
+  <button class="send" onclick="sendMessage()">➤</button>
+</div>
+
+<footer>
+  TAJ AI • Programmer: Zeeshan Haider
+</footer>
+
+</div>
+
+<script>
+
+const chat = document.getElementById("chat");
+const input = document.getElementById("input");
+
+function addMessage(text,type){
+
+  const div = document.createElement("div");
+
+  div.className = "message " + type;
+
+  div.textContent = text;
+
+  chat.appendChild(div);
+
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function sendMessage(){
+
+  const text = input.value.trim();
+
+  if(!text) return;
+
+  addMessage(text,"user");
+
+  input.value = "";
+
+  const typing = document.createElement("div");
+
+  typing.className = "message ai typing";
+  typing.textContent = "TAJ AI is thinking...";
+
+  chat.appendChild(typing);
+
+  chat.scrollTop = chat.scrollHeight;
+
+  setTimeout(()=>{
+
+    typing.remove();
+
+    addMessage(
+      "🤖 TAJ AI Demo:\n\nAapka message receive ho gaya hai: \"" +
+      text +
+      "\"\n\nReal AI responses ke liye secure AI API connection next step mein add karenge.",
+      "ai"
+    );
+
+  },900);
+}
+
+function handleKey(event){
+
+  if(event.key === "Enter" && !event.shiftKey){
+
+    event.preventDefault();
+
+    sendMessage();
+  }
+}
+
+function newChat(){
+
+  chat.innerHTML = `
+    <div class="message ai">
+      👋 New chat started.
+
+      Main TAJ AI hoon. Aap kya poochna chahte hain?
+    </div>
+  `;
+}
+
+</script>
+
+</body>
+</html>
